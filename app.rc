@@ -1,0 +1,79 @@
+#include <windows.h>
+1 24 "app.manifest"
+
+#define DSTYLE DS_CENTER | DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_CLIPCHILDREN
+#define EDITSTYLE ES_NUMBER | ES_PASSWORD | ES_AUTOHSCROLL | WS_TABSTOP
+#define FONT_SPEC 10, "Microsoft YaHei UI", 400, 0, 134
+#define HEADER(text,sub) CONTROL "", 200, "Static", SS_OWNERDRAW, 16, 14, 25, 21 \
+                          LTEXT text, 201, 48, 11, 206, 15 \
+                          LTEXT sub, 202, 48, 27, 206, 12
+#define KEYS(y1,y2,y3) LTEXT "锁定当前窗口", -1, 16, y1, 110, 11 \
+             LTEXT "查看锁定窗口", -1, 141, y1, 110, 11 \
+             CONTROL "", 211, "msctls_hotkey32", WS_TABSTOP, 23, y2, 99, 9 \
+             CONTROL "", 212, "msctls_hotkey32", WS_TABSTOP, 148, y2, 99, 9 \
+             LTEXT "点击快捷键框，按下包含 Ctrl 或 Alt 的新组合即可更改。", 203, 16, y3, 240, 12
+#define PIN(label,y1,y2) LTEXT label, -1, 16, y1, 110, 11 \
+             CONTROL "", 221, "Edit", EDITSTYLE, 23, y2, 99, 9 \
+             LTEXT "确认 PIN", -1, 141, y1, 110, 11 \
+             CONTROL "", 222, "Edit", EDITSTYLE, 148, y2, 99, 9
+#define ACTION(text,y1,y2,note) DEFPUSHBUTTON text, IDOK, 16, y1, 238, 20, BS_OWNERDRAW \
+            CTEXT note, 204, 14, y2, 242, 20
+
+102 DIALOGEX 0, 0, 270, 217
+STYLE DSTYLE
+CAPTION "安装 PrivacyGuard"
+FONT FONT_SPEC
+BEGIN
+    HEADER("设置窗口保护","为当前 Windows 账户设置解锁 PIN。")
+    PIN("设置 PIN",50,68)
+    KEYS(92,110,131)
+    CONTROL "登录 Windows 时自动启动", 213, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 149, 225, 12
+    ACTION("安装并启动",171,198,"锁定会隐藏窗口，应用仍在后台运行。")
+END
+
+103 DIALOGEX 0, 0, 270, 138
+STYLE DSTYLE
+CAPTION "PrivacyGuard"
+FONT FONT_SPEC
+BEGIN
+    HEADER("解锁全部窗口","验证 PIN 后恢复全部已锁定的窗口。")
+    LTEXT "解锁 PIN", 232, 16, 50, 110, 11
+    CONTROL "", 221, "Edit", EDITSTYLE, 23, 68, 224, 9
+    ACTION("全部解锁",92,119,"按 Esc 取消，窗口将保持锁定。")
+END
+
+107 DIALOGEX 0, 0, 270, 221
+STYLE DSTYLE
+CAPTION "PrivacyGuard"
+FONT FONT_SPEC
+BEGIN
+    HEADER("已锁定的窗口","选择一个窗口，输入 PIN 后单独解锁。")
+    CONTROL "", 230, "ListBox", LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_TABSTOP | WS_VSCROLL, 16, 46, 238, 78
+    LTEXT "解锁 PIN", 231, 16, 133, 110, 11
+    CONTROL "", 221, "Edit", EDITSTYLE, 23, 151, 224, 9
+    ACTION("解锁所选窗口",175,202,"列表仅显示应用名和锁定时间。")
+END
+
+104 DIALOGEX 0, 0, 270, 178
+STYLE DSTYLE
+CAPTION "PrivacyGuard · 设置"
+FONT FONT_SPEC
+BEGIN
+    HEADER("窗口保护","全局快捷键在关闭设置后生效。")
+    KEYS(50,68,89)
+    CONTROL "登录 Windows 时自动启动", 213, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 109, 155, 13
+    PUSHBUTTON "修改 PIN", 214, 185, 105, 69, 19, BS_OWNERDRAW
+    ACTION("保存并收起",132,159,"单击托盘锁图标查看窗口，右键打开菜单。")
+END
+
+105 DIALOGEX 0, 0, 270, 180
+STYLE DSTYLE
+CAPTION "PrivacyGuard · 修改 PIN"
+FONT FONT_SPEC
+BEGIN
+    HEADER("修改 PIN","验证当前 PIN 后即可设置新 PIN。")
+    LTEXT "当前 PIN", -1, 16, 50, 110, 11
+    CONTROL "", 220, "Edit", EDITSTYLE, 23, 68, 224, 9
+    PIN("新 PIN",92,110)
+    ACTION("保存新 PIN",134,161,"更新后请使用新 PIN 解锁窗口。")
+END
