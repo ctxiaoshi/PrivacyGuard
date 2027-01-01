@@ -47,3 +47,7 @@ cargo clippy --locked --all-targets -- -D warnings
 ```
 
 打包脚本静态链接 C 运行库，输出到 dist 目录。测试需要交互式 Windows 桌面、临时注册全局热键和注册表事务权限。安装模拟使用项目内独立目录及回滚事务。设置 PG_RENDER=1 后运行 native_forms 测试可在 target 目录生成测试界面位图。
+
+## 许可证
+
+本项目采用 [MIT + No Claude（MITNC-1.0）](LICENSE)。除第 2 条列明的 Anthropic 及其他被排除方外，其他用户可以商用。再分发时请保留版权声明和完整许可条款，包括第 2 条的限制。
